@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTK4 리눅스 파일 탐색기 상세 기술 문서 | 조영원</title>
+    
+    <!-- Professional Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .detail-card {
+            background: #ffffff;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .detail-meta-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .back-nav {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .back-btn {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--color-border);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--color-accent);
+            border-color: #cbd5e1;
+            text-decoration: none;
+        }
+        .doc-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 16px;
+            padding-left: 8px;
+            border-left: 3px solid var(--color-primary);
+        }
+        .highlight-box {
+            background-color: #fafbfc;
+            border-left: 4px solid var(--color-primary);
+            padding: 16px 20px;
+            border-radius: 0 6px 6px 0;
+            margin: 16px 0;
+        }
+        .code-block {
+            background-color: #f8fafc;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 16px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 16px 0;
+            color: #334155;
+        }
+        .bug-badge {
+            background-color: #fee2e2;
+            color: #ef4444;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        
+        <!-- HERO / TOP NAVIGATION -->
+        <header class="hero-section">
+            <h1 class="profile-name">GTK4 리눅스 익스플로러 상세 문서</h1>
+            <p class="profile-subtitle">POSIX 시스템 콜 기반 저수준 리눅스 파일 시스템 및 C 메모리 정밀 통제</p>
+            
+            <ul class="detail-meta-list">
+                <li class="skill-pill highlight-pill">C언어</li>
+                <li class="skill-pill highlight-pill">GTK4</li>
+                <li class="skill-pill highlight-pill">Linux System Programming</li>
+                <li class="skill-pill highlight-pill">POSIX APIs</li>
+                <li class="skill-pill">File Descriptor</li>
+                <li class="skill-pill">GLib / GObject</li>
+                <li class="skill-pill">Valgrind Debug</li>
+            </ul>
+        </header>
+
+        <!-- PROJECT CONTEXT -->
+        <section class="resume-section">
+            <h2 class="section-title">프로젝트 배경 <span class="en-sub">Context & Target</span></h2>
+            <p class="detail-text">
+                데스크톱 파일 매니저는 파일 시스템 메타데이터와 파일 서술자(File Descriptor)를 안전하게 관리하는 리눅스 시스템 프로그래밍의 기초석입니다. 
+                이 프로젝트는 C언어와 GNOME 재단의 GTK4 그래픽 라이브러리를 결합하여 리눅스 환경에서 빠르고 안전하게 동작하는 파일 매니저를 구현한 성과입니다. 
+                재귀적 폴더 탐색 시 메모리 누수가 없고 파일 락 및 심볼릭 링크 구조를 완벽하게 통제하여, 컴퓨터공학과 알고리즘 공모전에서 <strong>[공모전 우수작]</strong>으로 선정되었습니다.
+            </p>
+        </section>
+
+        <!-- TECHNICAL DETAIL / UNDERSTANDING LINUX -->
+        <section class="resume-section">
+            <h2 class="section-title">리눅스 커널 파일 입출력 및 메모리 제어 <span class="en-sub">Technical Details</span></h2>
+            
+            <div class="detail-card">
+                <h3 class="doc-section-title">1. POSIX 저수준 시스템 콜 직접 제어</h3>
+                <p class="detail-text">
+                    상위 파일 입출력 라이브러리(C언어 표준 <code>fopen</code> 등)를 배제하고 리눅스 커널의 실시간 파일 디스크립터를 관리하도록 설계했습니다. 
+                    <code>stat</code> 및 <code>lstat</code> 시스템 콜을 통해 물리적 파일 아이노드(Inode) 번호, 8진수 파일 권한 비트(Octal Permission Bits), 하드 링크 수, 최종 수정 스탬프 및 파일 실제 크기 바이트를 직접 파싱하여 메모리 구조체에 대입했습니다.
+                </p>
+            </div>
+
+            <div class="detail-card">
+                <h3 class="doc-section-title">2. C언어 동적 힙(Heap) 메모리 누수 방어</h3>
+                <p class="detail-text">
+                    가비지 컬렉터(GC)가 부재한 순수 C언어 특성상, 수만 건의 파일 메타데이터를 구조체 배열로 동적 할당(<code>malloc</code>/<code>calloc</code>) 시 미세한 누수가 장시간 구동 중 메모리 오버플로우를 발생시킵니다. 
+                    이를 위해 디렉토리 탐색 완료 시 즉각 메모리를 명시적으로 소멸시키는 힙 파괴(Destructor) 매핑을 작성하였으며, 
+                    <strong>Valgrind 메모리 디버거</strong>를 기용해 프로그램 구동 전반의 메모리 리크 0바이트(Zero Memory Leak) 상태를 하드웨어 단위에서 철저히 교정했습니다.
+                </p>
+            </div>
+
+            <div class="detail-card">
+                <h3 class="doc-section-title">3. GTK4 GObject 기반 비동기 반응성 보장</h3>
+                <p class="detail-text">
+                    수만 개의 파일이 적재된 대용량 디렉토리를 단일 스레드로 파싱 및 렌더링하면 탐색기 GUI 화면이 멈추는 프레임 드롭이 유발됩니다. 
+                    GLib의 비동기 백그라운드 태스크 메커니즘을 기용해 디렉토리 탐색 작업을 백그라운드 스레드 큐로 할당하고, 
+                    파싱 완료 시그널 수신 시 GUI 렌더링 요소를 프레임 버퍼에 순차 적재하여 부드러운 60FPS UI 구동력을 구현했습니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- TROUBLESHOOTING CASE -->
+        <section class="resume-section">
+            <h2 class="section-title">트러블슈팅 <span class="en-sub">Troubleshooting Case</span></h2>
+            <div class="detail-card" style="border-left: 4px solid var(--neon-red);">
+                <span class="bug-badge">MEM FAULT DETECTED</span>
+                <h3 class="info-main" style="margin-bottom: 8px;">심볼릭 링크 순환 참조에 의한 무한 재귀 Stack Overflow 해결</h3>
+                
+                <p class="detail-text">
+                    <strong>1. 현상:</strong> 리눅스의 특정 시스템 폴더(예: <code>/usr/</code> 또는 <code>/lib/</code>)를 재귀적으로 스캔할 때 프로그램이 불특정 시점에 비정상 종료되며 콘솔에 <code>Segmentation fault (core dumped)</code> 오류를 출력함.
+                </p>
+                <div class="highlight-box">
+                    <strong>2. 원인 분석:</strong> 리눅스 파일 시스템 내 심볼릭 링크(Symbolic Link, 바로가기 파일) 중 일부가 상위 디렉토리를 가리키고 있음을 망각하고 구현함. 
+                    재귀 탐색 엔진이 이를 일반 디렉토리 폴더로 인지하고 하위 폴더 탐색을 위해 재귀 함수를 호출함으로써 무한 루프(Infinite Recursion)에 진입, 콜 스택 메모리가 초과되어 Stack Overflow 메모리 손상이 발생한 원인으로 밝혀짐.
+                </div>
+                <p class="detail-text">
+                    <strong>3. 해결 및 방안:</strong> 파일 스캔 시 <code>stat</code> 대신 심볼릭 링크 자체의 메타데이터를 직접 읽는 <code>lstat</code> 시스템 콜을 사용하도록 탐색 모듈을 전면 개편했습니다. 
+                    또한 탐색 과정에서 방문한 디렉토리의 <strong>아이노드(Inode) 고유 번호 목록</strong>을 C언어로 구현한 HashSet 테이블 구조에 임시 기록하여, 
+                    이미 경유한 물리 아이노드를 재차 가리킬 경우 재귀 탐색 분기를 즉각 조기 반환(Early Return)하여 순환을 방어하도록 제어 루프를 수정했습니다.
+                </p>
+                <div class="code-block">
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <dirent.h>
+
+// 순환 참조 방어를 위한 Inode 방문 점검 재귀 탐색 함수
+void ScanDirectoryRecursive(const char* path, VisitedInodes* visited) {
+    struct stat path_stat;
+    
+    // lstat을 통해 심볼릭 링크가 가리키는 대상이 아닌 링크 그 자체를 분석
+    if (lstat(path, &path_stat) != 0) return;
+    
+    // 심볼릭 링크 속성이 확인될 경우 강제 회피
+    if (S_ISLNK(path_stat.st_mode)) {
+        // 필요에 따라 링크 경로만 파싱하고 내부 재귀 진입은 전면 차단
+        return; 
+    }
+    
+    // 물리 Inode 번호를 추적하여 무한 스택 오버플로우 방어
+    if (ContainsInode(visited, path_stat.st_ino)) {
+        // 이미 탐색한 물리 디렉토리 경로이므로 탐색 중단 (Early Return)
+        return; 
+    }
+    
+    // 방문 Inode 리스트 등록
+    AddInode(visited, path_stat.st_ino);
+    
+    // 하위 디렉토리 순회...
+}
+                </div>
+                <p class="detail-text">
+                    <strong>4. 결과:</strong> 리눅스 파일 시스템의 임의의 경로(루트 경로 포함)를 탐색 시 무한 재귀 및 스택 오버플로우가 완전히 사라졌으며, CPU 스캔 부하가 90% 이상 절감되었습니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- FOOTER / BACK TO MAIN -->
+        <footer class="back-nav">
+            <a href="index.html" class="back-btn">⬅ 메인 화면으로 돌아가기</a>
+            <p class="footer-copy font-mono">&copy; 2026 Youngwon Cho. System Engineering Portfolio.</p>
+        </footer>
+
+    </div>
+</body>
+</html>

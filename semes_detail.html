@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEMES 인턴십 상세 기술 문서 | 조영원</title>
+    
+    <!-- Professional Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Detail Page Custom Minimalism overrides */
+        .detail-card {
+            background: #ffffff;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .detail-meta-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .back-nav {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .back-btn {
+            background-color: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--color-border);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--color-accent);
+            border-color: #cbd5e1;
+            text-decoration: none;
+        }
+        .doc-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 16px;
+            padding-left: 8px;
+            border-left: 3px solid var(--color-primary);
+        }
+        .highlight-box {
+            background-color: #fafbfc;
+            border-left: 4px solid var(--color-primary);
+            padding: 16px 20px;
+            border-radius: 0 6px 6px 0;
+            margin: 16px 0;
+        }
+        .code-block {
+            background-color: #f8fafc;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 16px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 16px 0;
+            color: #334155;
+        }
+        .bug-badge {
+            background-color: #fee2e2;
+            color: #ef4444;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        
+        <!-- HERO / TOP NAVIGATION -->
+        <header class="hero-section">
+            <h1 class="profile-name">SEMES 인턴십 상세 문서</h1>
+            <p class="profile-subtitle">PLP Sorter 반도체 설비제어 소프트웨어 최적화 및 로컬라이제이션</p>
+            
+            <ul class="detail-meta-list">
+                <li class="skill-pill highlight-pill">C# WPF</li>
+                <li class="skill-pill highlight-pill">MVVM Pattern</li>
+                <li class="skill-pill highlight-pill">C++</li>
+                <li class="skill-pill highlight-pill">AVX2 SIMD</li>
+                <li class="skill-pill">XML/JSON</li>
+                <li class="skill-pill">Motion Control</li>
+                <li class="skill-pill">Vision API</li>
+            </ul>
+        </header>
+
+        <!-- PROJECT CONTEXT -->
+        <section class="resume-section">
+            <h2 class="section-title">프로젝트 배경 <span class="en-sub">Context & Target</span></h2>
+            <p class="detail-text">
+                반도체 후공정 패키징 시장이 기존 원형 웨이퍼 레벨 패키지(WLP)에서 대면적 사각형 패널 레벨 패키지(PLP, 515x510mm) 구조로 전환됨에 따라, 
+                한 번에 적재 가능한 칩 수율을 극대화하기 위한 설비 고속화가 요구되었습니다. 
+                특히 PLP Sorter 장비는 물리적인 패널 스케일이 비대해지며 정밀 티칭 시인성과 수천 줄의 실시간 제어 로그 파싱 속도가 전체 설비 가동 효율을 결정짓는 핵심 병목 요인이었습니다.
+            </p>
+        </section>
+
+        <!-- PROBLEM & SOLUTION -->
+        <section class="resume-section">
+            <h2 class="section-title">핵심 도전 및 기술 해결 방안 <span class="en-sub">Challenges & Solutions</span></h2>
+            
+            <div class="detail-card">
+                <h3 class="doc-section-title">1. C# WPF MVVM 기반 GUI 리팩토링 (시인성 & 병목 개선)</h3>
+                <p class="detail-text">
+                    <strong>[문제점]</strong> 기존의 타이트하게 커플링된 레거시 UI 컨트롤러는 제어 이벤트 처리 시 UI 메인 스레드 블로킹이 발생하여 프레임 드롭(초당 5프레임 이하) 및 장비 비전 모니터의 조작 딜레이가 심각했습니다.<br>
+                    <strong>[해결책]</strong> GUI 계층을 완전한 MVVM(Model-View-ViewModel) 패턴으로 리팩토링했습니다. 
+                    하드웨어 상태 계측 데이터와 GUI 렌더링 스레드를 분리하기 위해 비동기 <code>Task</code> 및 백그라운드 워커 스레드 풀을 도입하였고, 
+                    WPF의 데이터 바인딩 오버헤드를 줄이기 위해 리액티브 컬렉션 및 대리자 패턴을 적용하여 계측 패널 갱신 주기를 완전한 60FPS로 최적화했습니다.
+                </p>
+            </div>
+
+            <div class="detail-card">
+                <h3 class="doc-section-title">2. 3,000+ 다국어 로컬라이제이션 메모리 트리 최적화</h3>
+                <p class="detail-text">
+                    <strong>[문제점]</strong> 설비 수출 대응을 위해 3,000개 이상의 다국어 번역 리소스(한/영/중)를 매 프레임 로드 시 XML 기반 계층 구조로 반복 탐색하여 장비 구동 중 미세한 지연 병목이 유발되었습니다.<br>
+                    <strong>[해결책]</strong> XML 문서 트리를 가벼운 메모리 내 이중 해시 맵 구조와 JSON 캐싱 데이터 구조로 전면 컴파일하도록 번역 리소스 로드 모듈을 설계했습니다. 
+                    장비 시동 시 일시적으로 파싱을 완료하고, 런타임 조회 시 복잡도 <code>O(1)</code>의 인덱스 매퍼 구조로 다국어 번역을 실시간 반영하는 자동 매핑 스크립트를 구현했습니다.
+                </p>
+            </div>
+
+            <div class="detail-card">
+                <h3 class="doc-section-title">3. 비전 및 모션 제어 인터페이스 설계 (Panel Handling)</h3>
+                <p class="detail-text">
+                    <strong>[문제점]</strong> 대면적 패널의 정렬 상태 계측 시, 비전 피드백 카메라 좌표계와 로봇 암(Rotor Axis) 모션 물리 좌표계 간의 동기화 정밀도가 맞지 않아 수율 로스가 일어났습니다.<br>
+                    <strong>[해결책]</strong> 이더넷 소켓 기반 통신 인터페이스를 개선하고 하드웨어 모션 드라이버 라이브러리 연동 코드를 개선했습니다. 
+                    비전에서 계측한 오차 오프셋(Offset) 값을 물리 제어 루프의 미세 보정 레지스터에 실시간 피드 피드백(Feed-forward)하는 전송 라이브러리를 구축했습니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- TROUBLESHOOTING CASE -->
+        <section class="resume-section">
+            <h2 class="section-title">트러블슈팅 <span class="en-sub">Troubleshooting Case</span></h2>
+            <div class="detail-card" style="border-left: 4px solid var(--neon-red);">
+                <span class="bug-badge">CRITICAL BUG DETECTED</span>
+                <h3 class="info-main" style="margin-bottom: 8px;">비전 모니터 화면 전환 시 OutOfMemoryException(OOM) 메모리 누수 발생</h3>
+                
+                <p class="detail-text">
+                    <strong>1. 현상:</strong> 반도체 티칭 GUI에서 비전 피드백 모드 화면을 반복적으로 열고 닫을 때, 시스템의 가용 힙(Heap) 메모리가 누적되어 증가하다가 약 4시간 가동 후 OOM으로 인해 제어 프로그램이 비정상 종료되는 치명적인 현상 발생.
+                </p>
+                <div class="highlight-box">
+                    <strong>2. 원인 분석:</strong> CLR 프로파일러를 통한 힙 메모리 추적 결과, 화면이 닫혔음에도 비전 이미지 스트리밍 프레임 이벤트 핸들러가 뷰모델(ViewModel)과 강한 참조(Strong Reference) 형태로 결합되어 메모리 가비지 컬렉터(GC)에 의해 수집되지 못하고 메모리에 잔존하고 있음을 식별.
+                </div>
+                <p class="detail-text">
+                    <strong>3. 해결 및 방안:</strong> 이벤트 핸들러 참조를 수동 해제할 수 있도록 약한 이벤트 패턴(Weak Event Pattern)을 적용하여 참조 연결 고리를 비동기로 분리했습니다. 또한 View 소멸 이벤트 시점에 수동으로 바인딩 해제 명령을 기동하였습니다.
+                </p>
+                <div class="code-block">
+// 해결을 위해 도입한 뷰바인딩 세그먼트 클리어 로직
+protected override void OnClosed(EventArgs e) {
+    base.OnClosed(e);
+    
+    // 약한 이벤트 핸들러 직접 수동 해제
+    if (this.DataContext is IDisposable disposableVM) {
+        disposableVM.Dispose(); 
+    }
+    
+    // WPF 뷰 결합 바인딩 수동 클리어로 가비지 컬렉션(GC) 수집 보장
+    BindingOperations.ClearAllBindings(this);
+    this.DataContext = null;
+}
+                </div>
+                <p class="detail-text">
+                    <strong>4. 결과:</strong> 화면 반복 전환 테스트 10,000회 이상 수행 시 가용 메모리가 항상 수렴 안정 영역으로 유지됨을 검증하였으며, 72시간 연속 가동 안정성 검증을 통과했습니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- FOOTER / BACK TO MAIN -->
+        <footer class="back-nav">
+            <a href="index.html" class="back-btn">⬅ 메인 화면으로 돌아가기</a>
+            <p class="footer-copy font-mono">&copy; 2026 Youngwon Cho. System Engineering Portfolio.</p>
+        </footer>
+
+    </div>
+</body>
+</html>
